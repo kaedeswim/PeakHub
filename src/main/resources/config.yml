@@ -1,0 +1,156 @@
+# ============================================================
+#  Peak Hub - config.yml   (usa /hubcore reload tras editar)
+#  Colores: &a, &l ... y HEX en 1.16+: &#FF8800
+#  Placeholders: %player% %displayname% %prefix% %suffix% %group% %rank%
+#                %online% %max% %world% %ping% %server% %time% %count_<servidor>%
+#  PlaceholderAPI se soporta automaticamente si esta instalado.
+# ============================================================
+server-name: "&b&lPeak Hub"
+
+# Mundos donde actua el hub (protecciones, items, etc). Vacio = todos.
+worlds: []
+
+join:
+  teleport-to-spawn: true
+  gamemode: ADVENTURE
+  clear-inventory: true
+  heal: true
+  sound: "ENTITY_PLAYER_LEVELUP|LEVEL_UP"      # vacio = sin sonido
+  # Titulo al entrar
+  title:
+    enabled: true
+    title: "&b&lPEAK HUB"
+    subtitle: "&7Bienvenido, &f%player%"
+    fade-in: 10
+    stay: 50
+    fade-out: 10
+  # Mensaje que ve TODO el chat cuando alguien entra/sale
+  join-message-enabled: true
+  join-message: "&8[&b+&8] %prefix%%player% &7entro al lobby"
+  # Mensajes especiales por rango (nombre del grupo en minusculas). Vacio ("") = sin mensaje.
+  group-join-messages:
+    owner: "&8[&4&l+&8] &4&lOWNER &4%player% &7ha llegado al lobby"
+    admin: "&8[&c&l+&8] &c&lADMIN &c%player% &7ha llegado al lobby"
+    mod: "&8[&2&l+&8] &2&lMOD &2%player% &7entro al lobby"
+    vip: "&8[&a&l+&8] &a&lVIP &a%player% &7entro al lobby"
+    # default: ""        # descomenta para que los jugadores normales no anuncien su entrada
+  quit-message-enabled: true
+  quit-message: "&8[&c-&8] %prefix%%player% &7salio del lobby"
+  welcome:
+    - " "
+    - "&b&lPEAK HUB"
+    - "&7At the peak, there is no competition."
+    - " "
+    - "&b» &7Usa la &fbrujula &7para elegir modalidad."
+    - "&b» &7O escribe &f/hcf&7, &f/kitmap&7, &f/practice&7, &f/skyblock"
+    - " "
+
+spawn:
+  mode: RANDOM          # RANDOM = spawn aleatorio entre los creados | FIRST = siempre el primero
+  teleport-on-respawn: true
+  void-teleport: true
+  void-y: 0
+
+# Velocidad en el hub
+speed:
+  enabled: true
+  walk-speed: 0.25      # normal de Minecraft = 0.2 | maximo 1.0
+  sprint-boost:         # efecto Speed extra mientras corres (sin particulas)
+    enabled: true
+    level: 1            # 0 = Speed I, 1 = Speed II, 2 = Speed III...
+
+double-jump:
+  enabled: true
+  power: 1.1
+  height: 0.9
+  sound: "ENTITY_BAT_TAKEOFF|BAT_TAKEOFF"
+  particle: "CLOUD"
+
+# Placas de presion que lanzan al jugador en la direccion que mira
+launchpad:
+  enabled: true
+  block: "LIGHT_WEIGHTED_PRESSURE_PLATE|GOLD_PLATE"
+  power: 2.0
+  height: 1.0
+  sound: "ENTITY_FIREWORK_ROCKET_LAUNCH|ENTITY_FIREWORK_LAUNCH|FIREWORK_LAUNCH"
+  particle: "CLOUD"
+
+chat:
+  enabled: true
+  format: "%prefix%%player%&7: &f%message%"
+  cooldown-seconds: 2   # 0 = sin cooldown (permiso para saltarlo: hubcore.bypass.chat)
+
+# Anuncios automaticos en el chat (usa \n para varias lineas)
+announcer:
+  enabled: true
+  interval-seconds: 120
+  messages:
+    - "&b&lPEAK HUB &8» &7Visita nuestra tienda: &btienda.miservidor.net"
+    - "&b&lPEAK HUB &8» &7Unete a nuestro Discord: &bdiscord.gg/miservidor"
+    - "&b&lPEAK HUB &8» &7Usa &f/hcf &7o &f/kitmap &7para entrar directo."
+
+# Panel web (DESACTIVADO por defecto). Ver README.
+web:
+  enabled: false
+  port: 8123
+  bind: "0.0.0.0"       # usa 127.0.0.1 si lo expones solo por proxy inverso (nginx)
+
+npc:
+  hologram-start-height: 2.35
+  click-cooldown-ms: 1000
+
+protection:
+  block-break: true
+  block-place: true
+  block-interact: true     # puertas, cofres, etc.
+  damage: true
+  hunger: true
+  item-drop: true          # NADIE puede tirar items (ni en creativo)
+  item-pickup: true        # NADIE puede recoger items (ni en creativo)
+  item-spawn: true         # no aparecen items en el suelo
+  inventory-lock: true     # no mover items del inventario
+  mob-spawn: true
+  weather: true
+  no-trample: true
+
+messages:
+  prefix: "&8[&bPeak&8] "
+  no-permission: "&cNo tienes permiso."
+  reloaded: "&aPeak Hub recargado."
+  no-spawns: "&cNo hay spawns. Crea uno con /setspawn <nombre>"
+  spawn-set: "&aSpawn &e%name% &acreado."
+  spawn-deleted: "&cSpawn &e%name% &celiminado."
+  spawn-not-found: "&cNo existe el spawn &e%name%&c."
+  spawn-list: "&7Spawns: &f%list%"
+  players-hidden: "&cJugadores ocultos."
+  players-shown: "&aJugadores visibles."
+  cosmetic-locked: "&cNo tienes acceso a este cosmetico."
+  cosmetic-equipped: "&aEquipado: %name%"
+  cosmetic-removed: "&cCosmetico quitado."
+  cosmetics-cleared: "&cTodos tus cosmeticos fueron quitados."
+  chat-cooldown: "&cEspera &f%seconds%s &cpara volver a hablar."
+  npc-created: "&aNPC &e%id% &acreado. Configura con /npc"
+  npc-removed: "&cNPC eliminado."
+  npc-updated: "&aNPC actualizado."
+  npc-exists: "&cYa existe un NPC con ese id."
+  npc-not-found: "&cNo existe el NPC &e%id%&c."
+  npc-bad-type: "&cTipo de entidad invalido (VILLAGER, ZOMBIE, PIG, ARMOR_STAND...)"
+  npc-list: "&7NPCs: &f%list%"
+  npc-help:
+    - "&b&lNPC &7- comandos"
+    - "&b/npc create <id> [tipo] &7- crea NPC donde estas"
+    - "&b/npc name <id> <nombre> &7- cambia el nombre"
+    - "&b/npc action <id> <accion> &7- ej: [SERVER] hcf"
+    - "&b/npc addaction <id> <accion> &7- agrega otra accion"
+    - "&b/npc addholo <id> <texto> &7- linea de holograma (%count_hcf%)"
+    - "&b/npc type|movehere|respawn|clearholo|clearactions|remove <id>"
+    - "&b/npc list"
+    - "&7Acciones: [SERVER] [COMMAND] [CONSOLE] [MESSAGE] [BROADCAST] [OPEN] [SOUND] [TITLE] [ACTIONBAR] [TELEPORT] [TOGGLE]"
+  gm-usage: "&cUso: /gm <0|1|2|3|survival|creative|adventure|spectator> [jugador]"
+  gamemode-set: "&7Tu gamemode ahora es &b%mode%&7."
+  gamemode-set-other: "&7Gamemode de &f%player% &7cambiado a &b%mode%&7."
+  fly-on: "&7Vuelo &aactivado&7."
+  fly-off: "&7Vuelo &cdesactivado&7."
+  healed: "&7Fuiste &acurado&7."
+  fed: "&7Hambre &arellenada&7."
+  player-not-found: "&cJugador no encontrado: &f%player%"

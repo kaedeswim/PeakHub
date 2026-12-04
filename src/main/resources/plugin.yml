@@ -1,0 +1,53 @@
+name: PeakHub
+main: me.hubcore.HubCore
+version: 1.2.0
+api-version: 1.13
+author: Kaede
+description: Peak Hub - At the peak, there is no competition.
+softdepend: [Vault, PlaceholderAPI, LuckPerms, PermissionsEx, GroupManager, zPermissions, UltraPermissions, bPermissions, PowerfulPerms, ProtocolLib]
+commands:
+  hubcore:
+    description: Comando principal
+    aliases: [hc, peakhub]
+  spawn:
+    description: Ir al spawn
+    aliases: [hub, lobby]
+  setspawn:
+    description: Crear un spawn
+  delspawn:
+    description: Borrar un spawn
+  spawns:
+    description: Lista de spawns
+  npc:
+    description: Gestionar NPCs
+  cosmetics:
+    description: Abrir cosmeticos
+    aliases: [cos, cosmeticos]
+  selector:
+    description: Abrir selector de modalidades
+    aliases: [modos, servers]
+  gm:
+    description: Cambiar gamemode
+    aliases: [gamemode]
+  gmc:
+    description: Gamemode creativo
+  gms:
+    description: Gamemode supervivencia
+  gma:
+    description: Gamemode aventura
+  gmsp:
+    description: Gamemode espectador
+  fly:
+    description: Activar/desactivar vuelo
+  heal:
+    description: Curarse
+  feed:
+    description: Rellenar hambre
+permissions:
+  hubcore.admin: {default: op}
+  hubcore.build: {default: op}
+  hubcore.gamemode: {default: op}
+  hubcore.fly: {default: op}
+  hubcore.heal: {default: op}
+  hubcore.bypass.chat: {default: op}
+  hubcore.cosmetic.*: {default: op}

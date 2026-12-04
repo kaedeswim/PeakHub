@@ -1,0 +1,100 @@
+# TAB - paleta: aqua (acento) / gris (etiquetas) / blanco (valores)
+# Prefijo/sufijo desde cualquier plugin de permisos compatible con Vault
+# (LuckPerms, PermissionsEx, GroupManager, zPermissions, UltraPermissions, bPermissions, PowerfulPerms...)
+enabled: true
+header:
+  - " "
+  - "&b&lPEAK HUB"
+  - "&7Bienvenido, &f%player%"
+  - " "
+footer:
+  - " "
+  - "&7Online &f%online%&8/&7%max%  &8| &7Ping &f%ping%ms  &8| &7Rango &b%rank%"
+  - "&7Tienda &btienda.miservidor.net &8| &7Discord &bdiscord.gg/miservidor"
+  - " "
+
+# Orden de grupos en la tab (el primero sale arriba). Nombres tal cual en tu plugin de permisos.
+sort-groups: [owner, admin, mod, helper, youtuber, vip, default]
+
+prefix-format: "%prefix%"
+suffix-format: "%suffix%"
+
+# Se usan SOLO si tu plugin de permisos no entrega prefijo/sufijo por Vault.
+# (En 1.8-1.12 prefijo+sufijo limitados a 16 caracteres cada uno.)
+group-prefixes:
+  owner: "&4&lOWNER &4"
+  admin: "&c&lADMIN &c"
+  mod: "&2&lMOD &2"
+  helper: "&9&lHELPER &9"
+  youtuber: "&d&lYT &d"
+  vip: "&a&lVIP &a"
+  default: "&7"
+group-suffixes: {}
+
+# ============================================================
+#  TAB HCF (80 slots, 4 columnas x 20 filas)
+#  Solo se activa si la version del servidor es <= max-minor-version
+#  (8 = 1.8.x). En versiones superiores se usa AUTOMATICAMENTE la tab
+#  normal de arriba (rangos + header/footer). Si falla, tambien.
+#  %players% = lista de jugadores online ordenada por rango (ocupa las filas libres de la columna).
+#  Cada columna admite hasta 20 lineas; usa "" para dejar una fila vacia.
+# ============================================================
+hcf-tab:
+  enabled: true
+  max-minor-version: 8
+  ping: 0
+  column-1:
+    - "&b&lPERFIL"
+    - "&8&m---------------"
+    - "&7Jugador"
+    - "&f%player%"
+    - ""
+    - "&7Rango"
+    - "&b%rank%"
+    - ""
+    - "&7Ping"
+    - "&f%ping%ms"
+    - ""
+    - "&7Mundo"
+    - "&f%world%"
+    - ""
+    - "&7Hora"
+    - "&f%time%"
+  column-2:
+    - "&b&lJUGADORES &8(&f%online%&8)"
+    - "&8&m---------------"
+    - "%players%"
+  column-3:
+    - "&b&lMODALIDADES"
+    - "&8&m---------------"
+    - "&c&lHCF"
+    - "&7%count_hcf% jugando"
+    - "&8/hcf"
+    - ""
+    - "&6&lKITMAP"
+    - "&7%count_kitmap% jugando"
+    - "&8/kitmap"
+    - ""
+    - "&b&lPRACTICE"
+    - "&7%count_practice% jugando"
+    - "&8/practice"
+    - ""
+    - "&a&lSKYBLOCK"
+    - "&7%count_skyblock% jugando"
+    - "&8/skyblock"
+  column-4:
+    - "&b&lPEAK HUB"
+    - "&8&m---------------"
+    - "&7Tienda"
+    - "&ftienda.miservidor.net"
+    - ""
+    - "&7Discord"
+    - "&fdiscord.gg/miservidor"
+    - ""
+    - "&7Twitter"
+    - "&f@miservidor"
+    - ""
+    - "&7Online total"
+    - "&f%online%&8/&7%max%"
+    - ""
+    - "&8Create by &bKaede"

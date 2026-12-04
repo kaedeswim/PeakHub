@@ -1,0 +1,143 @@
+# Agrega todos los cosmeticos que quieras. Tipos: TRAIL, AURA, HAT, SUIT
+# permission: por defecto hubcore.cosmetic.<id>  (dalo por rango con tu plugin de permisos)
+# particle: acepta varios nombres separados por | para funcionar en todas las versiones.
+# material: tambien acepta varios (NUEVO|VIEJO) y 'data' para 1.8.
+# HAT: cualquier item (cabezas de mob, cascos, gorras de cuero con 'color'). slot: opcional (si no, se acomoda solo).
+gui:
+  title: "&8Cosmeticos"
+  rows: 5
+  status-equipped: "&aEquipado &7(click para quitar)"
+  status-unlocked: "&eClick para equipar"
+  status-locked: "&cBloqueado &7(sin permiso)"
+  remove-all:
+    slot: 40
+    material: BARRIER
+    name: "&cQuitar todos"
+
+cosmetics:
+  # ---------------- ESTELAS ----------------
+  flame-trail:
+    type: TRAIL
+    name: "&6Estela de Fuego"
+    material: BLAZE_POWDER
+    particle: "FLAME"
+    count: 3
+    lore: ["&7Deja fuego a tu paso."]
+  heart-trail:
+    type: TRAIL
+    name: "&cEstela de Corazones"
+    material: "RED_DYE|INK_SACK"
+    data: 1
+    particle: "HEART"
+    count: 1
+    lore: ["&7Amor por donde pasas."]
+  magic-trail:
+    type: TRAIL
+    name: "&5Estela Magica"
+    material: ENCHANTED_BOOK
+    particle: "WITCH_MAGIC|WITCH|SPELL_WITCH"
+    count: 4
+    lore: ["&7Chispas misticas."]
+  lava-trail:
+    type: TRAIL
+    name: "&4Estela de Lava"
+    material: LAVA_BUCKET
+    particle: "LAVADRIP|DRIP_LAVA|DRIPPING_LAVA"
+    count: 2
+    lore: ["&7Gotas de lava ardiente."]
+  snow-trail:
+    type: TRAIL
+    name: "&fEstela de Nieve"
+    material: SNOW_BALL|SNOWBALL
+    particle: "SNOW_SHOVEL|SNOWFLAKE|ITEM_SNOWBALL"
+    count: 3
+    lore: ["&7Copos que te siguen."]
+  # ---------------- AURAS ----------------
+  happy-aura:
+    type: AURA
+    name: "&aAura Esmeralda"
+    material: EMERALD
+    particle: "VILLAGER_HAPPY|HAPPY_VILLAGER"
+    radius: 0.9
+    lore: ["&7Un anillo verde te rodea."]
+  note-aura:
+    type: AURA
+    name: "&bAura Musical"
+    material: JUKEBOX
+    particle: "NOTE"
+    radius: 0.8
+    lore: ["&7Notas musicales a tu alrededor."]
+  crit-aura:
+    type: AURA
+    name: "&3Aura Arcana"
+    material: DIAMOND
+    particle: "MAGIC_CRIT|CRIT_MAGIC|ENCHANTED_HIT"
+    radius: 0.85
+    lore: ["&7Energia arcana en orbita."]
+  # ---------------- SOMBREROS (cabezas y cascos) ----------------
+  wither-skull:
+    type: HAT
+    name: "&8&lCalavera Wither"
+    material: "WITHER_SKELETON_SKULL|SKULL_ITEM"
+    data: 1
+    lore: ["&7Oscura y temida."]
+  creeper-head:
+    type: HAT
+    name: "&2&lCabeza de Creeper"
+    material: "CREEPER_HEAD|SKULL_ITEM"
+    data: 4
+    lore: ["&7Ssssss..."]
+  zombie-head:
+    type: HAT
+    name: "&a&lCabeza de Zombie"
+    material: "ZOMBIE_HEAD|SKULL_ITEM"
+    data: 2
+    lore: ["&7Directo del apocalipsis."]
+  skeleton-skull:
+    type: HAT
+    name: "&f&lCalavera Esqueleto"
+    material: "SKELETON_SKULL|SKULL_ITEM"
+    data: 0
+    lore: ["&7Huesos con estilo."]
+  diamond-helm:
+    type: HAT
+    name: "&b&lCasco de Diamante"
+    material: DIAMOND_HELMET
+    glow: true
+    lore: ["&7Brillo de campeon."]
+  gold-helm:
+    type: HAT
+    name: "&6&lCasco Dorado"
+    material: "GOLDEN_HELMET|GOLD_HELMET"
+    glow: true
+    lore: ["&7Para la realeza."]
+  chain-helm:
+    type: HAT
+    name: "&7&lCasco de Malla"
+    material: CHAINMAIL_HELMET
+    lore: ["&7Ligero y elegante."]
+  sky-cap:
+    type: HAT
+    name: "&b&lGorra Celeste"
+    material: LEATHER_HELMET
+    color: "0,190,255"
+    lore: ["&7Fresca como el cielo."]
+  rose-cap:
+    type: HAT
+    name: "&d&lGorra Rosa"
+    material: LEATHER_HELMET
+    color: "255,105,180"
+    lore: ["&7Suave y vibrante."]
+  # ---------------- TRAJES ----------------
+  rainbow-suit:
+    type: SUIT
+    name: "&d&lTraje Arcoiris"
+    material: LEATHER_CHESTPLATE
+    rainbow: true
+    lore: ["&7Cambia de color constantemente."]
+  red-suit:
+    type: SUIT
+    name: "&cTraje Carmesi"
+    material: LEATHER_CHESTPLATE
+    color: "200,0,0"
+    lore: ["&7Clasico y agresivo."]

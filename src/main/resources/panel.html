@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peak Hub - Panel</title>
+<style>
+:root{--bg:#0b1118;--card:#111b26;--line:#1d2c3b;--ac:#4fd8ff;--tx:#dbe7f1;--mu:#7d93a6;--ok:#5be39a;--er:#ff6b7a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 20% -10%,#12324a 0,var(--bg) 60%);color:var(--tx);font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;border-bottom:1px solid var(--line)}
+h1{margin:0;font-size:18px;letter-spacing:4px;color:var(--ac)}h1 small{color:var(--mu);letter-spacing:1px;font-weight:400;margin-left:10px}
+main{max-width:1000px;margin:26px auto;padding:0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+button{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 16px;cursor:pointer;font:inherit}
+button:hover{border-color:var(--ac)}button.on,button.pri{background:var(--ac);color:#04121b;border-color:var(--ac);font-weight:600}
+input,select,textarea{background:#0b141d;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:inherit;width:100%}
+textarea{font-family:Consolas,monospace;font-size:13px;height:460px;resize:vertical;white-space:pre}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--mu);font-weight:500}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}.stat{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.stat b{display:block;font-size:22px;color:var(--ac)}.stat span{color:var(--mu);font-size:12px}
+#msg{min-height:22px;margin-top:10px}.ok{color:var(--ok)}.er{color:var(--er)}.row{display:flex;gap:10px;margin-bottom:12px}
+.hide{display:none}.login{max-width:380px;margin:12vh auto}
+</style></head><body>
+<header><h1>PEAK HUB<small>At the peak, there is no competition.</small></h1><button id="out" class="hide">Salir</button></header>
+<main>
+<div id="login" class="card login"><h3 style="margin-top:0">Acceso</h3>
+<p style="color:var(--mu)">Token en <code>plugins/PeakHub/web-token.txt</code></p>
+<input id="tk" type="password" placeholder="Token"><br><br><button class="pri" id="go" style="width:100%">Entrar</button><div id="lm" class="er"></div></div>
+<div id="app" class="hide">
+<div class="stats"><div class="stat"><b id="s-on">-</b><span>Jugadores</span></div><div class="stat"><b id="s-name">-</b><span>Servidor</span></div><div class="stat"><b id="s-ver" style="font-size:15px">-</b><span>Version</span></div></div>
+<div class="tabs"><button data-t="p" class="on">Jugadores</button><button data-t="f">Archivos</button><button data-t="a">Anuncio</button></div>
+<div id="t-p" class="card"><table><thead><tr><th>Jugador</th><th>Rango</th><th>Ping</th><th>Mundo</th></tr></thead><tbody id="pl"></tbody></table></div>
+<div id="t-f" class="card hide"><div class="row"><select id="fs"></select><button id="fl">Cargar</button><button id="fsv" class="pri">Guardar y recargar</button></div><textarea id="ed" spellcheck="false"></textarea></div>
+<div id="t-a" class="card hide"><div class="row"><input id="bc" maxlength="256" placeholder="Mensaje para todo el servidor (admite &colores)"><button id="bs" class="pri">Enviar</button></div>
+<button id="rl">Recargar plugin</button></div>
+<div id="msg"></div></div></main>
+<script>
+const $=s=>document.querySelector(s);let token=sessionStorage.getItem('pk')||'',timer;
+function say(t,ok){const m=$('#msg');m.textContent=t;m.className=ok?'ok':'er'}
+async function api(p,o){o=o||{};o.headers=Object.assign({'X-Token':token},o.headers||{});const r=await fetch(p,o);if(r.status===401){logout();throw new Error('Token invalido')}return r}
+function logout(){sessionStorage.removeItem('pk');token='';clearInterval(timer);$('#app').classList.add('hide');$('#out').classList.add('hide');$('#login').classList.remove('hide')}
+async function state(){const j=await (await api('/api/state')).json();$('#s-on').textContent=j.online+' / '+j.max;$('#s-name').textContent=j.server;$('#s-ver').textContent=j.version;
+const tb=$('#pl');tb.innerHTML='';j.players.forEach(p=>{const tr=document.createElement('tr');[p.name,p.group,p.ping+' ms',p.world].forEach(v=>{const td=document.createElement('td');td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+const fs=$('#fs');if(!fs.options.length){j.files.forEach(f=>{const o=document.createElement('option');o.value=o.textContent=f;fs.appendChild(o)});loadFile()}}
+async function loadFile(){const r=await api('/api/file?name='+$('#fs').value);$('#ed').value=await r.text()}
+async function enter(){try{await state();$('#login').classList.add('hide');$('#app').classList.remove('hide');$('#out').classList.remove('hide');clearInterval(timer);timer=setInterval(()=>state().catch(()=>{}),5000)}catch(e){$('#lm').textContent=e.message}}
+$('#go').onclick=()=>{token=$('#tk').value.trim();sessionStorage.setItem('pk',token);enter()};
+$('#out').onclick=logout;$('#fl').onclick=()=>loadFile().then(()=>say('Cargado',1));
+$('#fsv').onclick=async()=>{const r=await api('/api/file?name='+$('#fs').value,{method:'POST',body:$('#ed').value});const j=await r.json();j.ok?say('Guardado (backup .bak) y recargado',1):say(j.error,0)};
+$('#bs').onclick=async()=>{const t=$('#bc').value;if(!t)return;const j=await (await api('/api/broadcast',{method:'POST',body:t})).json();j.ok?(say('Anuncio enviado',1),$('#bc').value=''):say(j.error,0)};
+$('#rl').onclick=async()=>{await api('/api/reload',{method:'POST'});say('Plugin recargado',1)};
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-t]').forEach(x=>x.classList.remove('on'));b.classList.add('on');['p','f','a'].forEach(k=>$('#t-'+k).classList.toggle('hide',k!==b.dataset.t))});
+if(token)enter();
+</script></body></html>

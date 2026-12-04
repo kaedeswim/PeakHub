@@ -1,0 +1,21 @@
+# Items que se entregan al entrar. 'slot' es 0-8. Cada item ejecuta sus acciones al click derecho.
+give-on-join: true
+items:
+  selector:
+    slot: 0
+    material: COMPASS
+    name: "&b&lModalidades &8| &7Click derecho"
+    lore: ["&7Elige a donde jugar."]
+    actions: ["[OPEN] selector"]
+  cosmetics:
+    slot: 4
+    material: ENDER_CHEST
+    name: "&b&lCosmeticos &8| &7Click derecho"
+    lore: ["&7Estelas, auras, sombreros y trajes."]
+    actions: ["[OPEN] cosmetics"]
+  visibility:
+    slot: 8
+    material: BLAZE_ROD
+    name: "&b&lVisibilidad &8| &7Click derecho"
+    lore: ["&7Oculta o muestra jugadores."]
+    actions: ["[TOGGLE] visibility"]

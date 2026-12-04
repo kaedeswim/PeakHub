@@ -1,0 +1,31 @@
+# Scoreboard lateral - paleta: aqua (acento) / gris (etiquetas) / blanco (valores) / gris oscuro (separadores)
+# Maximo 15 lineas. Usa " " (espacio) para lineas vacias; cada linea vacia debe ser distinta ("  ", "   ").
+enabled: true
+update-ticks: 10            # velocidad de actualizacion y de la animacion del titulo
+disabled-worlds: []
+titles:                      # brillo blanco que recorre el titulo
+  - "&f&lP&b&lEAK HUB"
+  - "&b&lP&f&lE&b&lAK HUB"
+  - "&b&lPE&f&lA&b&lK HUB"
+  - "&b&lPEA&f&lK&b&l HUB"
+  - "&b&lPEAK &f&lH&b&lUB"
+  - "&b&lPEAK H&f&lU&b&lB"
+  - "&b&lPEAK HU&f&lB"
+  - "&b&lPEAK HUB"
+  - "&b&lPEAK HUB"
+  - "&b&lPEAK HUB"
+  - "&b&lPEAK HUB"
+  - "&b&lPEAK HUB"
+lines:
+  - "&8&m----------------------"
+  - "&b&lPERFIL"
+  - "&7Jugador: &f%player%"
+  - "&7Rango: &b%rank%"
+  - "&7Ping: &f%ping%ms"
+  - " "
+  - "&b&lSERVIDOR"
+  - "&7Online: &f%online%&8/&7%max%"
+  - "&7Hora: &f%time%"
+  - "  "
+  - "&bmiservidor.net"
+  - "&8&m----------------------&r"

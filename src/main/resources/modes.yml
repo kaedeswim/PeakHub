@@ -1,0 +1,37 @@
+# Comandos para ir a otras modalidades SIN necesidad de NPCs. Ej: /hcf, /kitmap
+# Cada modo usa las mismas acciones que el resto del plugin ([SERVER], [MESSAGE], [SOUND], [COMMAND]...).
+# permission: dejalo vacio ("") para que cualquiera pueda usarlo.
+# Si agregas modos nuevos, /hubcore reload los registra. Si cambias 'aliases' de uno existente, reinicia el servidor.
+modes:
+  hcf:
+    command: hcf
+    aliases: [factions]
+    permission: ""
+    actions:
+      - "[MESSAGE] &7Conectando a &c&lHCF&7..."
+      - "[SOUND] ENTITY_ENDERMAN_TELEPORT|ENTITY_ENDERMEN_TELEPORT|ENDERMAN_TELEPORT"
+      - "[SERVER] hcf"
+  kitmap:
+    command: kitmap
+    aliases: [km]
+    permission: ""
+    actions:
+      - "[MESSAGE] &7Conectando a &6&lKitMap&7..."
+      - "[SOUND] ENTITY_ENDERMAN_TELEPORT|ENTITY_ENDERMEN_TELEPORT|ENDERMAN_TELEPORT"
+      - "[SERVER] kitmap"
+  practice:
+    command: practice
+    aliases: [duels]
+    permission: ""
+    actions:
+      - "[MESSAGE] &7Conectando a &b&lPractice&7..."
+      - "[SOUND] ENTITY_ENDERMAN_TELEPORT|ENTITY_ENDERMEN_TELEPORT|ENDERMAN_TELEPORT"
+      - "[SERVER] practice"
+  skyblock:
+    command: skyblock
+    aliases: [sb]
+    permission: ""
+    actions:
+      - "[MESSAGE] &7Conectando a &a&lSkyBlock&7..."
+      - "[SOUND] ENTITY_ENDERMAN_TELEPORT|ENTITY_ENDERMEN_TELEPORT|ENDERMAN_TELEPORT"
+      - "[SERVER] skyblock"
