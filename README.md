@@ -29,5 +29,5 @@ Other plugins try to compete. PeakHub simply rules.
 At the peak, there is no competition.
 
 <p align="center">
-  <img src="img/2.png" alt="PeakHub" width="420" />
+  <img src="imag/2.png" alt="PeakHub" width="420" />
 </p>
